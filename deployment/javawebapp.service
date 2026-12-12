@@ -1,0 +1,14 @@
+[Unit]
+Description=Java Web Application
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/javawebapp
+ExecStart=/usr/bin/java -Xms64m -Xmx256m -jar /home/ubuntu/javawebapp/app.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

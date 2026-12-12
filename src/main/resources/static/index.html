@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Web Application</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f3f6fb; color: #1f2937; }
+    main { max-width: 760px; margin: 10vh auto; padding: 36px; background: white;
+           border-radius: 14px; box-shadow: 0 8px 28px #00000012; text-align: center; }
+    h1 { color: #174ea6; }
+    .status { margin: 22px auto; padding: 14px; background: #e8f5e9; border-radius: 8px; }
+    button { padding: 11px 18px; border: 0; border-radius: 7px; background: #174ea6;
+             color: white; cursor: pointer; }
+    pre { white-space: pre-wrap; text-align: left; background: #f6f8fa; padding: 14px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Welcome to the Java Web Application</h1>
+    <p>This application is built with Java, Spring Boot and Maven.</p>
+    <div class="status">Deployment status: <strong>Application page loaded</strong></div>
+    <button onclick="checkApplication()">Test Backend API</button>
+    <pre id="result">Click the button to call /api/hello</pre>
+  </main>
+  <script>
+    async function checkApplication() {
+      const output = document.getElementById('result');
+      try {
+        const response = await fetch('/api/hello');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        output.textContent = 'API request failed: ' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
